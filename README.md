@@ -1,5 +1,13 @@
 # AI-Earning-Project: AI自主赚钱系统
 
+<!-- Badges (请在创建GitHub仓库后更新) -->
+<!--
+[![GitHub stars](https://img.shields.io/github/stars/your-username/AI-Earning-Project?style=for-the-badge)](https://github.com/your-username/AI-Earning-Project/stargazers)
+[![GitHub forks](https://img.shields.io/github/forks/your-username/AI-Earning-Project?style=for-the-badge)](https://github.com/your-username/AI-Earning-Project/network/members)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
+[![Python Version](https://img.shields.io/badge/python-3.8%2B-blue?style=for-the-badge&logo=python)](https://www.python.org/)
+-->
+
 ## 🎯 项目愿景
 打造一个完全由AI驱动的自主赚钱系统，通过多种变现途径实现稳定月收入，探索AI在商业应用中的完整闭环。
 
@@ -86,7 +94,7 @@ AI-Earning-Project/
 欢迎开发者、设计师、市场人员加入项目，共同打造AI赚钱系统！
 
 ## 📞 联系方式
-- **GitHub**：[项目地址]
+- **GitHub**：[https://github.com/your-username/AI-Earning-Project](https://github.com/your-username/AI-Earning-Project) (请替换为实际仓库地址)
 - **Email**：[待补充]
 - **Twitter**：[待补充]
 
