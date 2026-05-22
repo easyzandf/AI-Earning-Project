@@ -1,0 +1,223 @@
+# MacFileOrganizer 配置文件
+
+# 基础配置
+general:
+  log_level: "INFO"
+  log_file: "organizer.log"
+  backup_enabled: true
+  backup_dir: "~/.macfileorganizer/backups"
+  max_backup_count: 10
+  dry_run: false
+  preview_mode: true
+
+# 文件扫描配置
+scan:
+  excluded_dirs:
+    - ".git"
+    - "__pycache__"
+    - "node_modules"
+    - ".DS_Store"
+    - ".Trash"
+    - ".localized"
+  excluded_extensions:
+    - ".tmp"
+    - ".temp"
+    - ".swp"
+    - ".swo"
+    - ".lock"
+  max_file_size_mb: 100
+  follow_symlinks: false
+  scan_hidden_files: false
+
+# 整理规则
+rules:
+  # 文档类型
+  documents:
+    patterns:
+      - "*.pdf"
+      - "*.doc"
+      - "*.docx"
+      - "*.txt"
+      - "*.md"
+      - "*.rtf"
+      - "*.odt"
+    target_dir: "Documents"
+    sub_categories:
+      - name: "Reports"
+        patterns: ["*report*", "*分析*", "*总结*"]
+      - name: "Contracts"
+        patterns: ["*合同*", "*协议*", "*agreement*", "*contract*"]
+      - name: "Resumes"
+        patterns: ["*简历*", "*resume*", "*CV*"]
+    ai_enabled: true
+
+  # 电子表格
+  spreadsheets:
+    patterns:
+      - "*.xls"
+      - "*.xlsx"
+      - "*.xlsm"
+      - "*.csv"
+      - "*.tsv"
+      - "*.ods"
+    target_dir: "Spreadsheets"
+    sub_categories:
+      - name: "Financial"
+        patterns: ["*财务*", "*budget*", "*invoice*", "*账单*"]
+      - name: "Data"
+        patterns: ["*数据*", "*data*", "*dataset*", "*统计*"]
+
+  # 演示文稿
+  presentations:
+    patterns:
+      - "*.ppt"
+      - "*.pptx"
+      - "*.key"
+      - "*.odp"
+    target_dir: "Presentations"
+    sub_categories:
+      - name: "Business"
+        patterns: ["*商务*", "*business*", "*汇报*", "*proposal*"]
+      - name: "Educational"
+        patterns: ["*教育*", "*教学*", "*课程*", "*lecture*"]
+
+  # 图片
+  images:
+    patterns:
+      - "*.jpg"
+      - "*.jpeg"
+      - "*.png"
+      - "*.gif"
+      - "*.bmp"
+      - "*.webp"
+      - "*.svg"
+      - "*.heic"
+    target_dir: "Images"
+    sub_categories:
+      - name: "Screenshots"
+        patterns: ["Screenshot*", "屏幕截图*", "*截屏*"]
+      - name: "Photos"
+        patterns: ["IMG_*", "DSC_*", "PXL_*", "照片*"]
+      - name: "Design"
+        patterns: ["*设计*", "*design*", "*mockup*", "*UI*", "*UX*"]
+    ai_enabled: true
+
+  # 代码
+  code:
+    patterns:
+      - "*.py"
+      - "*.js"
+      - "*.ts"
+      - "*.java"
+      - "*.cpp"
+      - "*.c"
+      - "*.go"
+      - "*.rs"
+      - "*.php"
+      - "*.rb"
+      - "*.swift"
+      - "*.kt"
+    target_dir: "Code"
+    sub_categories:
+      - name: "Python"
+        patterns: ["*.py", "requirements.txt", "Pipfile", "pyproject.toml"]
+      - name: "JavaScript"
+        patterns: ["*.js", "*.ts", "package.json", "yarn.lock"]
+      - name: "Web"
+        patterns: ["*.html", "*.css", "*.scss", "*.vue", "*.jsx", "*.tsx"]
+
+  # 压缩文件
+  archives:
+    patterns:
+      - "*.zip"
+      - "*.tar.gz"
+      - "*.tar"
+      - "*.rar"
+      - "*.7z"
+      - "*.dmg"
+      - "*.pkg"
+      - "*.iso"
+    target_dir: "Archives"
+    sub_categories:
+      - name: "Software"
+        patterns: ["*.dmg", "*.pkg", "*.exe", "*.msi"]
+      - name: "Backups"
+        patterns: ["*backup*", "*备份*", "*archive*"]
+
+  # 媒体文件
+  media:
+    patterns:
+      - "*.mp4"
+      - "*.mov"
+      - "*.avi"
+      - "*.mkv"
+      - "*.mp3"
+      - "*.wav"
+      - "*.flac"
+      - "*.aac"
+      - "*.m4a"
+    target_dir: "Media"
+    sub_categories:
+      - name: "Videos"
+        patterns: ["*.mp4", "*.mov", "*.avi", "*.mkv"]
+      - name: "Music"
+        patterns: ["*.mp3", "*.wav", "*.flac", "*.aac", "*.m4a"]
+      - name: "Podcasts"
+        patterns: ["*podcast*", "*播客*"]
+
+  # 其他文件
+  other:
+    patterns: ["*"]
+    target_dir: "Other"
+    ai_enabled: true
+
+# AI配置
+ai:
+  enabled: false
+  model: "gpt-4"
+  api_key: ""
+  endpoint: "https://api.openai.com/v1"
+  max_tokens: 1000
+  temperature: 0.3
+  cache_enabled: true
+  cache_dir: "~/.macfileorganizer/ai_cache"
+
+# 重名处理
+duplicate_handling:
+  strategy: "rename"  # rename, skip, overwrite
+  rename_pattern: "{name}_{timestamp}{ext}"
+  timestamp_format: "%Y%m%d_%H%M%S"
+  max_duplicate_count: 100
+
+# 性能配置
+performance:
+  batch_size: 100
+  max_workers: 4
+  timeout_seconds: 30
+  retry_count: 3
+  retry_delay: 1
+
+# 监控配置
+monitoring:
+  enabled: true
+  report_interval_minutes: 60
+  stats_file: "~/.macfileorganizer/stats.json"
+  alert_on_error: true
+  alert_email: ""
+
+# API配置
+api:
+  enabled: false
+  host: "127.0.0.1"
+  port: 8080
+  auth_enabled: false
+  api_key: ""
+  rate_limit: 100
+  cors_enabled: true
+
+# 插件配置
+plugins:
+  enabled: true
+  plugin_dir: "~/.macfileorganizer/plugins"
+  auto_load: true
+  blacklist: []
